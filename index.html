@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b3a">
+<title>Mon suivi immobilier</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#172b3a;--muted:#687783;--bg:#f3f6f7;--paper:#fff;--line:#dce4e8;--accent:#e58b48;--soft:#edf3f5;--danger:#b74646}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--ink);color:white;padding:16px max(16px,env(safe-area-inset-left));position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:750;font-size:18px;letter-spacing:.1px}.brand small{display:block;color:#b9c8d1;font-size:11px;font-weight:500}
+button,.btn{border:0;border-radius:11px;padding:10px 13px;background:var(--ink);color:white;font:inherit;font-weight:650;cursor:pointer}
+button.secondary{background:var(--soft);color:var(--ink)}button.ghost{background:transparent;color:inherit;border:1px solid #ffffff50}button.danger{background:#fff0f0;color:var(--danger)}
+main{max-width:980px;margin:auto;padding:16px 14px 90px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px 14px;background:white;border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:4}
+nav button{white-space:nowrap;background:transparent;color:var(--muted);padding:8px 11px}nav button.active{background:var(--soft);color:var(--ink)}
+h1{font-size:23px;margin:6px 0 4px}h2{font-size:18px;margin:18px 0 10px}.muted{color:var(--muted)}.small{font-size:12px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #152b3a08}
+.listing{padding:13px 14px;border-left:4px solid #9aadb8}.listing h3{margin:0 0 7px;font-size:16px;line-height:1.35}.listing h3 button{padding:0;background:none;color:var(--ink);text-align:left;font-weight:750;font-size:16px}
+.meta{display:flex;gap:7px 14px;flex-wrap:wrap;color:var(--muted);font-size:13px}.price{font-weight:750;color:var(--ink)}.tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;background:var(--soft);font-size:11px;font-weight:700}
+.energy{display:inline-flex;align-items:center;gap:5px;font-weight:750}.energy b{display:inline-block;width:25px;height:20px;border-radius:4px;color:#15232b;text-align:center;font-size:12px;padding-top:1px}
+.energy-A{background:#e5f3d9}.energy-B{background:#c9e8a9}.energy-C{background:#f3ed9b}.energy-D{background:#f8d68c}.energy-E{background:#f5b879}.energy-F{background:#ed967c}.energy-G{background:#df7777}
+.fab{position:fixed;right:20px;bottom:max(20px,env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;font-size:27px;box-shadow:0 5px 18px #172b3a40;z-index:6;background:var(--accent);color:#182b37}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 5px}
+input,select,textarea{width:100%;border:1px solid #cbd6dc;border-radius:10px;background:white;padding:11px 10px;color:var(--ink);font:inherit;min-width:0}
+textarea{min-height:90px;resize:vertical}.suggestions{position:relative}.suggestions-list{position:absolute;top:100%;left:0;right:0;background:white;border:1px solid var(--line);border-radius:10px;z-index:9;box-shadow:0 8px 24px #172b3a22;max-height:210px;overflow:auto}.suggestions-list button{display:block;width:100%;text-align:left;border-radius:0;background:white;color:var(--ink);border-bottom:1px solid var(--line);font-weight:500}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.metric{font-size:19px;font-weight:800}.empty{text-align:center;padding:35px 15px;color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:white}table{border-collapse:collapse;min-width:760px;width:100%;font-size:13px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#edf3f5;position:sticky;top:0}tr.group td{background:#f4f7f8;font-weight:800;color:var(--ink)}
+.note{white-space:pre-wrap}.comment{border-left:3px solid var(--accent);padding:8px 10px;margin:10px 0;background:#fafbfb;border-radius:0 8px 8px 0}
+#map{height:65vh;min-height:360px;border-radius:14px;border:1px solid var(--line);background:#e7edf0}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}.hint{background:#fff8ee;border:1px solid #f1dfc8;border-radius:10px;padding:10px;font-size:12px;color:#73512f}
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,96vw);max-height:92vh;box-shadow:0 15px 50px #10253655}dialog::backdrop{background:#10253688}.modalhead{background:var(--ink);color:white;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}.modalbody{padding:16px;overflow:auto;max-height:calc(92vh - 60px)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:650px){main{padding:22px 22px 90px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.field.wide{grid-column:span 2}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}header{padding-top:12px;padding-bottom:12px}.brand{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">⌂ Mon suivi immobilier<small>Mes recherches, au même endroit</small></div><button class="ghost" onclick="showPage('settings')">⚙ Paramètres</button></header>
+<nav id="nav">
+<button data-page="home" class="active" onclick="showPage('home')">Annonces</button>
+<button data-page="table" onclick="showPage('table')">Comparateur</button>
+<button data-page="map" onclick="showPage('map')">Carte</button>
+<button data-page="notes" onclick="showPage('notes')">Notes</button>
+</nav>
+<main id="app"></main>
+<button class="fab" id="fab" title="Ajouter une annonce" onclick="openListing()">+</button>
+<footer>Stockage local sur cet appareil · Pense à exporter régulièrement une sauvegarde.</footer>
+<dialog id="dlg"><div class="modalhead"><strong id="dlgtitle">Fiche</strong><button class="ghost" onclick="closeDialog()">✕</button></div><div class="modalbody" id="dlgbody"></div></dialog>
+<script>
+const KEY='suiviImmoV1';
+const defaults={typesLogement:['Appartement','Maison'],typesBien:['Ancien','Neuf'],rates:{Ancien:8,Neuf:2.5},notes:'',listings:[]};
+let db=load(),page='home',editing=null,coords=null,mapObj=null,sort={key:'price',dir:1};
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function euro(n){return Number(n||0).toLocaleString('fr-FR',{maximumFractionDigits:0})+' €'}
+function num(v){return v===''||v==null?0:Number(v)}
+function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function calc(x){let price=num(x.price),rate=num(db.rates[x.kind]??(x.kind==='Neuf'?2.5:8));return {sqm:num(x.area)>0?price/num(x.area):0,fees:price*rate/100,total:price*(1+rate/100)}}
+function showPage(p){page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('fab').style.display=p==='home'?'block':'none';render()}
+function render(){let el=document.getElementById('app');if(page==='home')el.innerHTML=homeView();if(page==='table')el.innerHTML=tableView();if(page==='notes')el.innerHTML=notesView();if(page==='settings')el.innerHTML=settingsView();if(page==='map'){el.innerHTML='<h1>Carte des annonces</h1><p class="muted small">Les biens géolocalisés apparaissent ici. Une connexion internet est nécessaire pour charger le fond de carte.</p><div id="map"></div>';loadMap()}}
+function title(x){return `${x.homeType||'Logement'} de ${x.area||'?'} m² à ${x.city||x.location||'Lieu à préciser'}, ${euro(x.price)}`}
+function energy(x){return x.energy?`<span class="energy"><b class="energy-${x.energy}">${x.energy}</b></span>`:'—'}
+function homeView(){let arr=[...db.listings].sort((a,b)=>(b.created||'').localeCompare(a.created||''));return `<h1>Mes annonces</h1><div class="muted small">${arr.length} bien${arr.length>1?'s':''} enregistré${arr.length>1?'s':''}</div>${arr.length?arr.map(x=>{let c=calc(x);return `<article class="card listing"><h3><button onclick="openListing('${x.id}')">${esc(title(x))}</button></h3><div class="meta"><span class="price">${euro(x.price)}</span><span>${x.area||'—'} m²</span><span>${esc(x.homeType||'—')}</span><span>${esc(x.kind||'—')}</span><span>${energy(x)}</span></div><div class="meta" style="margin-top:7px"><span>≈ ${euro(c.total)} frais inclus</span><span>${c.sqm?Math.round(c.sqm).toLocaleString('fr-FR')+' €/m²':'— €/m²'}</span><span>◷ ${esc(x.date||'')}</span><span>💬 ${x.comments?.length||0}</span></div><div class="toolbar" style="margin-bottom:0"><a href="${esc(x.url||'#')}" target="_blank" rel="noopener" class="small">Voir l'annonce ↗</a></div></article>`}).join(''):'<div class="card empty">Aucune annonce pour le moment.<br>Appuie sur le bouton + pour ajouter ton premier bien.</div>'}`}
+function field(label,name,value='',type='text',extra=''){return `<div class="field ${extra}"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value??'')}" ${type==='number'?'step="any"':''}></div>`}
+function selectField(label,name,options,value='',extra=''){return `<div class="field ${extra}"><label>${label}</label><select name="${name}"><option value="">— Sélectionner —</option>${options.map(o=>`<option ${o===value?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`}
+function openListing(id){editing=id||null;let x=id?db.listings.find(a=>a.id===id):{date:today(),comments:[]};if(!x)return;coords=x.coords||null;
+document.getElementById('dlgtitle').textContent=id?'Fiche du bien':'Nouvelle annonce';
+document.getElementById('dlgbody').innerHTML=`<form id="listingForm" onsubmit="submitListing(event)">
+<div class="grid">
+${field('Date de consultation','date',x.date||today(),'date')}
+<div class="field suggestions"><label>Localisation (commune / code postal)</label><input name="location" id="loc" autocomplete="off" placeholder="Ex. Kervignac ou 56700" value="${esc(x.location||'')}"><div id="locopts" class="suggestions-list" hidden></div></div>
+${selectField('Type de logement','homeType',db.typesLogement,x.homeType)}
+${selectField('Type de bien','kind',db.typesBien,x.kind)}
+${field('Année de construction','year',x.year,'number')}
+${field('Nombre de niveaux','levels',x.levels,'number')}
+${field('Nombre de pièces','rooms',x.rooms,'number')}
+${field('Surface logement (m²)','area',x.area,'number')}
+${field('Surface terrain (m²)','land',x.land,'number')}
+${selectField('Classe énergétique','energy',['A','B','C','D','E','F','G'],x.energy)}
+${field('Prix de vente (€)','price',x.price,'number')}
+<div class="field"><label>Prix au m² (automatique)</label><input id="sqm" disabled value="${calc(x).sqm?Math.round(calc(x).sqm)+' €/m²':''}"></div>
+<div class="field"><label>Frais d'acquisition estimés</label><input id="fees" disabled value="${calc(x).fees?euro(calc(x).fees):''}"></div>
+<div class="field"><label>Coût total estimé</label><input id="total" disabled value="${calc(x).total?euro(calc(x).total):''}"></div>
+${field('Taxe foncière annuelle (€)','tax',x.tax,'number')}
+${field('Charges annuelles (€)','charges',x.charges,'number')}
+${field('Électricité mensuelle (€)','electricity',x.electricity,'number')}
+${field('Autres dépenses énergie mensuelles (€)','energyCost',x.energyCost,'number')}
+${field('Stationnement','parking',x.parking,'text','wide')}
+<div class="field full"><label>Autres informations</label><textarea name="other">${esc(x.other||'')}</textarea></div>
+<div class="field full"><label>Lien de l'annonce</label><input name="url" type="url" placeholder="https://" value="${esc(x.url||'')}"></div>
+</div>
+<div class="hint" style="margin-top:12px">Estimation indicative des frais : ${db.rates.Ancien}% dans l'ancien et ${db.rates.Neuf}% dans le neuf. Modifiables dans les paramètres.</div>
+<div class="actions"><button type="submit">Enregistrer</button><button type="button" class="secondary" onclick="closeDialog()">Annuler</button>${id?'<button type="button" class="danger" onclick="deleteListing()">Supprimer</button>':''}</div>
+</form>
+${id?commentsView(x):''}`;
+document.getElementById('dlg').showModal();let loc=document.getElementById('loc');loc.addEventListener('input',debounce(()=>searchAddress(loc.value),350));document.querySelectorAll('#listingForm input[name=price],#listingForm input[name=area],#listingForm select[name=kind]').forEach(e=>e.addEventListener('input',updateCalc));}
+function updateCalc(){let f=document.getElementById('listingForm');if(!f)return;let x=Object.fromEntries(new FormData(f));let c=calc(x);document.getElementById('sqm').value=c.sqm?Math.round(c.sqm)+' €/m²':'';document.getElementById('fees').value=c.fees?euro(c.fees):'';document.getElementById('total').value=c.total?euro(c.total):''}
+function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}}
+async function searchAddress(q){let box=document.getElementById('locopts');if(!box)return;if(q.trim().length<2){box.hidden=true;return}try{let r=await fetch('https://api-adresse.data.gouv.fr/search/?q='+encodeURIComponent(q)+'&limit=7&type=municipality');let j=await r.json();box.innerHTML=(j.features||[]).map((f,i)=>`<button type="button" onclick="chooseAddress(${i})">${esc(f.properties.label)}</button>`).join('');window.addressResults=j.features||[];box.hidden=!window.addressResults.length}catch(e){box.innerHTML='<div class="small" style="padding:10px">Recherche indisponible : tu peux saisir la commune manuellement.</div>';box.hidden=false}}
+function chooseAddress(i){let f=window.addressResults[i];document.getElementById('loc').value=f.properties.label;coords={lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0]};document.getElementById('locopts').hidden=true}
+function submitListing(e){e.preventDefault();let x=Object.fromEntries(new FormData(e.target));let old=editing?db.listings.find(a=>a.id===editing):null;let obj={...old,...x,id:editing||crypto.randomUUID(),coords:coords||old?.coords||null,comments:old?.comments||[],created:old?.created||new Date().toISOString()};db.listings=db.listings.filter(a=>a.id!==obj.id);db.listings.unshift(obj);save();closeDialog();render()}
+function closeDialog(){document.getElementById('dlg').close()}
+function deleteListing(){if(!confirm('Supprimer définitivement cette annonce et ses commentaires ?'))return;db.listings=db.listings.filter(a=>a.id!==editing);save();closeDialog();render()}
+function commentsView(x){return `<hr><h2>Commentaires (${x.comments?.length||0})</h2><div id="comments">${(x.comments||[]).slice().reverse().map(c=>`<div class="comment"><div class="small muted">${new Date(c.at).toLocaleString('fr-FR')}</div><div class="note">${esc(c.text)}</div><button class="secondary small" onclick="editComment('${c.id}')">Modifier</button> <button class="danger small" onclick="removeComment('${c.id}')">Supprimer</button></div>`).join('')}</div><label>Ajouter un commentaire</label><textarea id="newComment" placeholder="Visite, contact vendeur, points à vérifier…"></textarea><div class="actions"><button type="button" onclick="addComment()">Ajouter le commentaire</button></div>`}
+function addComment(){let t=document.getElementById('newComment').value.trim();if(!t)return;let x=db.listings.find(a=>a.id===editing);x.comments=x.comments||[];x.comments.push({id:crypto.randomUUID(),at:new Date().toISOString(),text:t});save();openListing(editing)}
+function editComment(id){let x=db.listings.find(a=>a.id===editing),c=x.comments.find(a=>a.id===id),v=prompt('Modifier le commentaire :',c.text);if(v!==null&&v.trim()){c.text=v.trim();save();openListing(editing)}}
+function removeComment(id){if(!confirm('Supprimer ce commentaire ?'))return;let x=db.listings.find(a=>a.id===editing);x.comments=x.comments.filter(c=>c.id!==id);save();openListing(editing)}
+function tableView(){let homes=db.listings;return `<h1>Comparateur</h1><div class="toolbar"><select id="filterHome" onchange="renderTable()"><option value="">Tous les logements</option>${db.typesLogement.map(t=>`<option>${esc(t)}</option>`).join('')}</select><select id="filterEnergy" onchange="renderTable()"><option value="">Toutes les classes</option>${'ABCDEFG'.split('').map(t=>`<option>${t}</option>`).join('')}</select><button class="secondary" onclick="exportData()">Exporter</button></div><div id="tableContent"></div>`}
+function renderTable(){let el=document.getElementById('tableContent');if(!el)return;let h=document.getElementById('filterHome')?.value||'',e=document.getElementById('filterEnergy')?.value||'';let a=db.listings.filter(x=>(!h||x.homeType===h)&&(!e||x.energy===e)).sort((a,b)=>(a.city||a.location||'').localeCompare(b.city||b.location||''));let groups={};a.forEach(x=>(groups[x.city||x.location||'Lieu non renseigné']??=[]).push(x));el.innerHTML=a.length?`<div class="table-wrap"><table><thead><tr><th>Lieu</th><th>Logement</th><th>Prix/m²</th><th>DPE</th><th>Prix</th><th>Coût total</th><th>Surface</th></tr></thead><tbody>${Object.entries(groups).map(([g,items])=>`<tr class="group"><td colspan="7">${esc(g)}</td></tr>${items.map(x=>{let c=calc(x);return `<tr><td>${esc(x.location||g)}</td><td><button class="secondary" onclick="openListing('${x.id}')">${esc(x.homeType||'—')}</button></td><td>${c.sqm?Math.round(c.sqm).toLocaleString('fr-FR')+' €':'—'}</td><td>${energy(x)}</td><td>${euro(x.price)}</td><td>${euro(c.total)}</td><td>${x.area||'—'} m²</td></tr>`}).join('')}`).join('')}</tbody></table></div>`:'<div class="card empty">Aucun bien ne correspond aux filtres.</div>'}
+function notesView(){return `<h1>Notes générales</h1><p class="muted small">Tes idées, critères de recherche, questions à poser et rappels.</p><div class="card"><textarea id="generalNotes" style="min-height:55vh" placeholder="Écris tes notes ici…">${esc(db.notes||'')}</textarea><div class="actions"><button onclick="saveNotes()">Enregistrer les notes</button></div></div>`}
+function saveNotes(){db.notes=document.getElementById('generalNotes').value;save();alert('Notes enregistrées.')}
+function settingsView(){return `<h1>Paramètres</h1><div class="card"><h2>Types de logement</h2><label>Une valeur par ligne</label><textarea id="typesHome">${esc(db.typesLogement.join('\\n'))}</textarea><h2>Type de bien</h2><label>Une valeur par ligne</label><textarea id="typesKind">${esc(db.typesBien.join('\\n'))}</textarea><h2>Estimations des frais d'acquisition</h2><div class="grid">${field('Ancien (%)','rateOld',db.rates.Ancien,'number')}${field('Neuf (%)','rateNew',db.rates.Neuf,'number')}</div><div class="actions"><button onclick="saveSettings()">Enregistrer les paramètres</button></div></div><div class="card"><h2>Données et sauvegardes</h2><p class="small muted">Les données restent dans le stockage de ce navigateur sur cet appareil. Exporte régulièrement un fichier de sauvegarde.</p><div class="actions"><button onclick="exportData()">Exporter la sauvegarde JSON</button><label class="btn secondary">Importer une sauvegarde<input type="file" accept="application/json" hidden onchange="importData(event)"></label></div><p class="small muted">Version 1.0 · Les données ne sont pas synchronisées automatiquement entre appareils.</p></div>`}
+function saveSettings(){let a=document.getElementById('typesHome').value.split('\\n').map(s=>s.trim()).filter(Boolean),b=document.getElementById('typesKind').value.split('\\n').map(s=>s.trim()).filter(Boolean);if(!a.length||!b.length){alert('Conserve au moins une valeur dans chaque liste.');return}db.typesLogement=a;db.typesBien=b;db.rates.Ancien=num(document.querySelector('[name=rateOld]').value);db.rates.Neuf=num(document.querySelector('[name=rateNew]').value);save();alert('Paramètres enregistrés.');showPage('settings')}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sauvegarde-suivi-immobilier-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.listings))throw 0;if(!confirm('Remplacer toutes les données actuelles par cette sauvegarde ?'))return;db={...defaults,...d};save();alert('Sauvegarde importée.');showPage('home')}catch(err){alert('Fichier de sauvegarde invalide.')}};r.readAsText(f)}
+function loadMap(){if(!document.getElementById('map'))return;if(!window.L){let s=document.createElement('link');s.rel='stylesheet';s.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(s);let j=document.createElement('script');j.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';j.onload=initMap;document.head.appendChild(j)}else initMap()}
+function initMap(){let el=document.getElementById('map');if(!el||!window.L)return;mapObj=L.map(el).setView([47.75,-3.3],8);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(mapObj);let pts=[];db.listings.forEach(x=>{if(x.coords){let p=[x.coords.lat,x.coords.lng];pts.push(p);L.marker(p).addTo(mapObj).bindPopup(`<b>${esc(title(x))}</b><br>${euro(x.price)}<br><a href="#" onclick="openListing('${x.id}');return false">Ouvrir la fiche</a>`);}});if(pts.length)mapObj.fitBounds(pts,{padding:[25,25]})}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>

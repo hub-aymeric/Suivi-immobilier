@@ -1,0 +1,30 @@
+# Mon suivi immobilier — Android (PWA)
+
+## Contenu
+- `index.html` : application
+- `manifest.webmanifest` : déclaration installable
+- `sw.js` : cache de l'application pour consultation hors connexion
+- `icon.svg` : icône
+
+## Installation Android
+Une PWA s'installe depuis une adresse HTTPS. Le moyen simple :
+1. Crée un dépôt privé ou public sur GitHub et dépose ces 4 fichiers à la racine.
+2. Dans Settings > Pages, active GitHub Pages (Deploy from branch, `main`, `/root`).
+3. Ouvre l'adresse `https://TON_COMPTE.github.io/NOM_DU_DEPOT/` dans Chrome sur Android.
+4. Menu ⋮ > Installer l'application (ou Ajouter à l'écran d'accueil).
+
+Alternative : héberger le dossier sur Netlify ou un autre hébergeur statique HTTPS.
+
+## Utilisation
+- Le bouton `+` ajoute un bien.
+- Appuie sur le titre d'une annonce pour modifier sa fiche.
+- Les commentaires sont horodatés.
+- Le comparateur permet de filtrer par type de logement et DPE.
+- La carte utilise les coordonnées issues de la recherche d'adresse. Le fond de carte et l'autocomplétion nécessitent internet.
+- Paramètres : listes de types et taux estimatifs modifiables.
+- Paramètres > Exporter la sauvegarde JSON pour conserver tes données. Importer remplace les données actuelles.
+
+## Important
+Les données sont enregistrées dans le stockage local du navigateur sur cet appareil. Elles ne sont ni synchronisées ni chiffrées. Ne vide pas les données du site sans avoir exporté une sauvegarde. Une sauvegarde JSON est nécessaire pour transférer les données vers un autre appareil.
+
+Les frais d'acquisition sont des estimations paramétrables (8 % ancien, 2,5 % neuf par défaut), pas un devis notarial.

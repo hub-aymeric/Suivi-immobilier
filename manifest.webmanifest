@@ -1,0 +1,16 @@
+{
+  "name": "Mon suivi immobilier",
+  "short_name": "Suivi immo",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6f7",
+  "theme_color": "#172b3a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
