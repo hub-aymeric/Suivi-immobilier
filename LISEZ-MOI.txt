@@ -1,30 +1,52 @@
-# Mon suivi immobilier — Android (PWA)
+MON SUIVI IMMOBILIER — V2.0.0
+============================
 
-## Contenu
-- `index.html` : application
-- `manifest.webmanifest` : déclaration installable
-- `sw.js` : cache de l'application pour consultation hors connexion
-- `icon.svg` : icône
+MISE À JOUR DE LA V1.0 (GitHub Pages)
+1. Si tu veux conserver les tests V1, exporte d'abord une sauvegarde JSON depuis les paramètres de la V1.
+2. Décompresse ce ZIP sur ton ordinateur.
+3. Dans le dépôt GitHub qui héberge déjà la V1, ouvre la branche et le répertoire publiés par GitHub Pages.
+4. Via Add file > Upload files, dépose le CONTENU décompressé, avec les répertoires icons et vendor. Remplace index.html, manifest.webmanifest, sw.js et icon.svg. Les nouveaux fichiers app.js, model.js et styles.css sont nécessaires.
+   Ne dépose pas simplement le ZIP : GitHub Pages doit servir les fichiers décompressés.
+5. Valide les modifications (Commit changes), puis attends que GitHub Pages termine son déploiement.
+6. Sur Android, ouvre la même adresse dans Chrome, actualise, ferme l'application et rouvre-la. Si le précédent service worker affiche encore la V1, actualise une deuxième fois après quelques secondes. Ne supprime pas les données du site.
+7. Si l'application n'est pas encore installée : Chrome > menu ⋮ > Installer l'application / Ajouter à l'écran d'accueil.
 
-## Installation Android
-Une PWA s'installe depuis une adresse HTTPS. Le moyen simple :
-1. Crée un dépôt privé ou public sur GitHub et dépose ces 4 fichiers à la racine.
-2. Dans Settings > Pages, active GitHub Pages (Deploy from branch, `main`, `/root`).
-3. Ouvre l'adresse `https://TON_COMPTE.github.io/NOM_DU_DEPOT/` dans Chrome sur Android.
-4. Menu ⋮ > Installer l'application (ou Ajouter à l'écran d'accueil).
+Le dépôt ne reçoit que le code, jamais ta base personnelle. Ne dépose pas ta sauvegarde JSON dans le dépôt GitHub.
+La V2 tente de migrer automatiquement la base locale V1 vers IndexedDB à la première ouverture sur la même origine HTTPS et le même navigateur. Si tu changes de navigateur ou d'origine, utilise l'import JSON.
+Pour démarrer à zéro, utilise Paramètres > Réinitialiser la base après avoir exporté ce que tu souhaites conserver.
 
-Alternative : héberger le dossier sur Netlify ou un autre hébergeur statique HTTPS.
+FONCTIONNALITÉS
+- Accueil trié par date de consultation, filtres localisation et logement, calculs et écarts mensuels.
+- Fiche à deux onglets : informations et synthèse financière, commentaires horodatés.
+- Comparateur avec toutes les annonces affichées initialement, filtres de logement multiples et filtre énergétique cumulatif (B inclut A ; B et E incluent A à E).
+- Carte regroupant les annonces proches. Clique sur le marqueur numéroté pour retrouver chaque fiche.
+- Autocomplétion des communes via geo.api.gouv.fr et carte OpenStreetMap. Les coordonnées sont celles de la commune, pas nécessairement du bien.
+- Notes et paramètres, sauvegardes JSON complètes, import et réinitialisation.
 
-## Utilisation
-- Le bouton `+` ajoute un bien.
-- Appuie sur le titre d'une annonce pour modifier sa fiche.
-- Les commentaires sont horodatés.
-- Le comparateur permet de filtrer par type de logement et DPE.
-- La carte utilise les coordonnées issues de la recherche d'adresse. Le fond de carte et l'autocomplétion nécessitent internet.
-- Paramètres : listes de types et taux estimatifs modifiables.
-- Paramètres > Exporter la sauvegarde JSON pour conserver tes données. Importer remplace les données actuelles.
+HYPOTHÈSES
+Paramètre les quatre valeurs de financement et tes références mensuelles avant d'effectuer une comparaison.
+Les taux d'acquisition sont indicatifs : 8 % ancien, 2,5 % neuf. Modifiables.
+L'assurance emprunteur est calculée sur le capital initial emprunté, à taux constant.
+Les charges de copropriété et la taxe foncière de la simulation sont annuelles, converties en mensualités.
+L'entretien est une provision calculée sur le prix de vente ; il ne s'agit pas d'une dépense certaine.
+Les frais non renseignés sont exclus du budget, identifié comme partiel. Saisis 0 pour les postes sans dépense.
+Les frais renseignés dans l'annonce n'alimentent pas automatiquement la simulation.
+Les données sont locales, non synchronisées. Exporte régulièrement un JSON et conserve-le hors de GitHub.
+L'accès hors ligne dépend du cache PWA après un premier chargement en ligne ; le fond cartographique et la recherche de communes nécessitent Internet.
 
-## Important
-Les données sont enregistrées dans le stockage local du navigateur sur cet appareil. Elles ne sont ni synchronisées ni chiffrées. Ne vide pas les données du site sans avoir exporté une sauvegarde. Une sauvegarde JSON est nécessaire pour transférer les données vers un autre appareil.
+MAINTENANCE
+index.html : structure générale.
+styles.css : mise en page et styles.
+model.js : modèle v2, migration V1, stockage IndexedDB, calculs financiers.
+app.js : interfaces et interactions.
+sw.js : cache hors ligne. Pour chaque future version, modifier la version du cache et les références d'assets dans index.html ET sw.js afin d'éviter les fichiers obsolètes.
+manifest.webmanifest et icons/ : installation PWA.
+vendor/ : bibliothèque cartographique Leaflet et sa licence.
+tests/calculs.cjs : tests unitaires (node tests/calculs.cjs).
+tests/parcours.py : scénario de tests d'intégration pour Chromium/Playwright (requiert un navigateur installé). Démarrer python -m http.server 8765 à la racine du dossier, puis lancer python tests/parcours.py.
+Pour modifier la structure des données, incrémenter schemaVersion et ajouter une migration compatible ; ne pas changer arbitrairement l'origine d'hébergement ni le nom de la base IndexedDB.
+Avant les futures mises à jour, sauvegarder les données, puis publier tous les fichiers modifiés ensemble.
 
-Les frais d'acquisition sont des estimations paramétrables (8 % ancien, 2,5 % neuf par défaut), pas un devis notarial.
+VALIDATION
+Tests unitaires de calcul, migration et validation passés. Syntaxe des scripts vérifiée.
+Le scénario de navigateur n'a pas été exécuté faute de Chromium opérationnel dans l'environnement de développement. L'installation Android, la géolocalisation et le cache hors connexion doivent donc encore être validés en conditions réelles.

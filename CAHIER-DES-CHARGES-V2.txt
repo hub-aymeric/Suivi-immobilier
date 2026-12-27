@@ -1,0 +1,758 @@
+# APPLICATION ANDROID — MON SUIVI IMMOBILIER
+## Cahier des charges de référence — Version 2.0
+
+## 1. OBJECTIF DU PROJET
+
+Créer une application personnelle de suivi et de comparaison d'annonces immobilières, principalement destinée à une utilisation sur smartphone Android, avec possibilité d'utilisation sur ordinateur.
+
+L'application doit permettre :
+- D'enregistrer et de suivre des annonces immobilières.
+- De centraliser les caractéristiques des logements.
+- De comparer plusieurs biens entre eux.
+- De visualiser leur emplacement géographique.
+- D'estimer le coût réel d'acquisition et le budget mensuel associé à chaque bien.
+- De comparer chaque projet immobilier avec ma situation financière actuelle.
+- De conserver des commentaires et des notes pour suivre mes recherches dans le temps.
+
+L'application doit être simple, ergonomique, rapide à utiliser et agréable visuellement.
+
+### Contraintes techniques
+
+- Application gratuite, sans abonnement.
+- Installation sur Android comme une application classique, idéalement sous forme de PWA.
+- Compatible avec les navigateurs mobiles et ordinateurs.
+- Fonctionnement hors connexion pour les fonctionnalités principales.
+- Interface responsive adaptée aux smartphones.
+- Stockage persistant des données.
+- Possibilité d'exporter et d'importer une sauvegarde complète.
+- Architecture évolutive permettant d'ajouter des fonctionnalités sans perdre les données existantes.
+
+Les futures versions devront conserver les données et leur structure autant que possible. Prévoir un système de versionnement de la base de données et de migration automatique lors des mises à jour.
+
+Pour la V2.0, les données des trois annonces de test de la V1.0 peuvent être supprimées. Il n'est pas nécessaire de conserver leur contenu.
+
+---
+
+# 2. ORGANISATION GÉNÉRALE DE L'APPLICATION
+
+L'application comporte cinq espaces :
+
+1. Annonces : page d'accueil et visualisation des biens enregistrés.
+2. Comparateur : tableau comparatif des annonces.
+3. Carte : visualisation géographique des biens.
+4. Notes : prise de notes générales.
+5. Paramètres : configuration de l'application et des hypothèses financières.
+
+Les paramètres doivent être accessibles facilement depuis l'en-tête général de l'application.
+
+La navigation doit rester cohérente sur toutes les pages.
+
+Le bouton d'ajout d'une annonce doit être un bouton flottant discret situé en bas à droite de l'écran.
+
+Prévoir une marge basse suffisante pour qu'il ne recouvre jamais la dernière annonce. Le symbole + doit être parfaitement centré horizontalement et verticalement dans son cercle.
+
+---
+
+# 3. PAGE D'ACCUEIL — ANNONCES
+
+## 3.1 Présentation générale
+
+Afficher toutes les annonces enregistrées sous forme de fiches compactes, dans une liste verticale défilante.
+
+Chaque annonce doit être suffisamment compacte pour permettre de visualiser plusieurs biens simultanément.
+
+Les informations similaires peuvent être alignées sur une même ligne.
+
+La séparation entre deux annonces doit être clairement identifiable.
+
+## 3.2 Titre de chaque annonce
+
+Le titre doit être cliquable et permettre d'ouvrir la fiche détaillée du bien en modification.
+
+Format recommandé :
+
+« Maison de 85 m² à Kervignac, 210 000 € »
+
+Le titre est construit automatiquement à partir :
+- Du type de logement.
+- De la surface habitable.
+- De la localisation.
+- Du prix de vente.
+
+Ne pas afficher de bouton supplémentaire pour modifier l'annonce.
+
+## 3.3 Informations visibles
+
+Afficher de manière compacte :
+- Date de consultation.
+- Type de logement.
+- Type de bien (ancien/neuf).
+- Surface habitable.
+- Prix de vente.
+- Prix au m².
+- Classe énergétique avec son code couleur standard.
+- Coût total d'acquisition estimé.
+- Nombre de commentaires associés, représenté par une icône.
+
+Ajouter également les informations financières suivantes :
+
+- Dépenses fixes mensuelles estimées.
+- Comparaison avec les dépenses fixes actuelles.
+- Mensualité de crédit estimée.
+- Comparaison avec le loyer actuel.
+- Budget total mensuel estimé.
+- Comparaison avec le budget mensuel actuel.
+
+Exemple de présentation :
+
+- Dépenses fixes : 247 € (+112 €).
+- Crédit : 890 € (+90 €).
+- Budget total : 1 137 € (+202 €).
+
+Les écarts sont calculés par rapport à la situation actuelle. Un écart positif représente une augmentation de dépenses, un écart négatif une économie.
+
+Ne pas afficher les comparaisons si les données nécessaires n'ont pas été renseignées dans les paramètres.
+
+Le lien externe vers l'annonce doit être présenté sous la forme « Voir l'annonce », sans afficher son URL.
+
+## 3.4 Barre de tri
+
+Ajouter une barre de tri avec trois possibilités :
+- Date de consultation.
+- Localisation.
+- Prix.
+
+Prévoir un choix de sens de tri croissant ou décroissant.
+
+Tri par défaut : date de consultation, de la plus récente à la plus ancienne.
+
+## 3.5 Barre de filtres
+
+Ajouter deux filtres :
+- Localisation.
+- Type de logement.
+
+Le filtre de localisation doit permettre de retrouver facilement une commune.
+
+Les filtres doivent pouvoir être combinés et réinitialisés.
+
+## 3.6 Ajout et modification
+
+Le bouton + ouvre une nouvelle fiche vierge.
+
+Un clic sur le titre d'une annonce ouvre sa fiche en modification.
+
+Après l'ajout, la modification ou la suppression d'une annonce, la liste doit être actualisée immédiatement.
+
+Le compteur de commentaires doit également être actualisé immédiatement après l'ajout ou la suppression d'un commentaire.
+
+---
+
+# 4. FICHE D'UNE ANNONCE
+
+## 4.1 Organisation générale
+
+La fenêtre de création, de consultation et de modification doit utiliser la même structure.
+
+L'en-tête de la fenêtre doit être plus discret et moins haut que l'en-tête général de l'application.
+
+Il doit être visuellement différencié de celui-ci pour éviter toute confusion entre les deux niveaux de navigation.
+
+Prévoir deux onglets :
+
+**Onglet 1 : Informations et modification**
+
+Permet de renseigner et modifier toutes les informations du logement.
+
+**Onglet 2 : Synthèse financière**
+
+Permet de consulter les caractéristiques principales et les résultats des simulations financières.
+
+Les deux onglets doivent être accessibles sans perdre les données non encore enregistrées.
+
+Lorsqu'on ouvre une fiche, la fenêtre doit systématiquement commencer en haut de son contenu. Le défilement d'une précédente fiche ne doit jamais être conservé à l'ouverture d'une nouvelle fiche.
+
+## 4.2 Ergonomie du formulaire
+
+Regrouper les champs dans des catégories avec un petit titre et un espacement visuel suffisant.
+
+Réduire d'environ 50 % les marges verticales internes des champs de saisie par rapport à la V1.0.
+
+Conserver une bonne lisibilité et des zones tactiles suffisamment grandes.
+
+Sur smartphone, privilégier une disposition sur une colonne lorsque cela améliore la lisibilité. Utiliser deux colonnes lorsque les champs sont courts et complémentaires.
+
+Le champ Stationnement doit occuper les deux colonnes disponibles.
+
+## 4.3 Catégorie : Identification du bien
+
+Champs :
+
+- Date de consultation :
+  - Date saisie manuellement.
+  - Valeur par défaut : date du jour.
+
+- Localisation :
+  - Champ texte.
+  - Autocomplétion à partir des communes françaises et codes postaux.
+  - Recherche automatique pendant la saisie.
+  - Association à des coordonnées géographiques pour la carte.
+  - Possibilité de saisir manuellement une localisation si la recherche est indisponible.
+
+- Type de logement :
+  - Liste déroulante.
+  - Valeurs initiales : Appartement, Maison.
+  - Liste modifiable dans les paramètres.
+
+- Type de bien :
+  - Liste déroulante.
+  - Valeurs : Ancien, Neuf.
+  - Valeur sélectionnée par défaut : Ancien.
+
+## 4.4 Catégorie : Caractéristiques du logement
+
+- Année de construction : nombre.
+- Nombre de niveaux : nombre.
+- Nombre de pièces : nombre.
+- Surface habitable : nombre, en m².
+- Surface du terrain : nombre, en m².
+- Classe énergétique : liste déroulante de A à G.
+- Stationnement : texte, largeur complète.
+- Autres informations : texte libre.
+
+Le DPE doit être représenté avec les couleurs standard :
+- A : vert foncé.
+- B : vert.
+- C : vert-jaune.
+- D : jaune.
+- E : orange.
+- F : rouge-orangé.
+- G : rouge.
+
+Utiliser une représentation visuelle cohérente avec l'étiquette énergétique réglementaire.
+
+## 4.5 Catégorie : Informations financières issues de l'annonce
+
+Ces informations sont uniquement indicatives. Elles ne doivent pas être utilisées pour calculer les dépenses fixes de ma simulation financière.
+
+- Prix de vente : nombre, en €.
+- Prix au m² : calcul automatique = prix / surface habitable.
+- Frais d'acquisition : calcul automatique selon le type de bien.
+- Coût total d'acquisition : prix + frais d'acquisition.
+- Taxe foncière annoncée : nombre, en €.
+- Charges annuelles annoncées : nombre, en €.
+- Électricité mensuelle annoncée : nombre, en €.
+- Énergie mensuelle annoncée : nombre, en €.
+- Lien de l'annonce : URL.
+
+Taux indicatifs initiaux :
+- Ancien : 8 %.
+- Neuf : 2,5 %.
+
+Ces taux doivent être modifiables dans les paramètres.
+
+Les frais d'acquisition sont des estimations et doivent être clairement identifiés comme tels.
+
+## 4.6 Catégorie : Dépenses fixes du logement — Simulation personnelle
+
+Créer une section spécifique pour renseigner les dépenses mensuelles que je souhaite réellement prendre en compte dans mon budget prévisionnel.
+
+Champs :
+
+- Eau : €/mois.
+- Électricité : €/mois.
+- Gaz : €/mois.
+- Internet : €/mois.
+- Assurance habitation : €/mois.
+- Taxe foncière : montant annuel, converti automatiquement en mensualité.
+- Charges de copropriété : montant annuel, converti automatiquement en mensualité.
+- Taux d'entretien annuel : liste déroulante paramétrable.
+
+Valeurs initiales proposées pour le taux d'entretien :
+- 0 %.
+- 0,5 %.
+- 1 %.
+
+Le taux d'entretien est appliqué au prix de vente du logement pour estimer les dépenses annuelles d'entretien.
+
+Ajouter également, si pertinent :
+- Assurance propriétaire non occupant si applicable.
+- Autres dépenses mensuelles : montant libre.
+
+Les dépenses annuelles doivent être converties en mensualités pour faciliter la comparaison.
+
+Le taux d'entretien doit être calculé ainsi :
+
+Prix du bien × taux d'entretien / 100 / 12.
+
+Le montant total des dépenses fixes mensuelles doit être calculé automatiquement.
+
+IMPORTANT : ne jamais intégrer automatiquement les montants indicatifs provenant de l'annonce dans cette simulation. Les champs de simulation sont indépendants et doivent être renseignés séparément.
+
+## 4.7 Catégorie : Financement et mensualités de crédit
+
+Créer une section spécifique en bas de la fiche.
+
+Champs :
+
+- Apport initial : montant en €.
+- Durée d'emprunt : nombre d'années.
+- Taux d'emprunt : pourcentage annuel.
+- Taux d'assurance emprunteur : pourcentage annuel.
+
+Pour chacun de ces quatre paramètres, permettre deux modes de fonctionnement :
+
+1. Utiliser la valeur enregistrée dans les paramètres généraux.
+2. Renseigner une valeur spécifique à l'annonce.
+
+Présenter ce choix à côté de chaque champ, sous forme de case à cocher ou d'un petit sélecteur.
+
+Lorsque le mode « Paramètres » est sélectionné :
+- Le champ affiche la valeur enregistrée dans les paramètres.
+- Le champ est grisé.
+- La modification est impossible depuis la fiche.
+
+Lorsque le mode « Personnalisé » est sélectionné :
+- Le champ devient modifiable.
+- La valeur est enregistrée uniquement pour ce bien.
+
+Valeurs initiales des paramètres généraux à définir par défaut :
+- Apport : 0 €.
+- Durée : 25 ans.
+- Taux d'emprunt : à renseigner.
+- Taux d'assurance : à renseigner.
+
+### Calcul de la mensualité
+
+Calculer le capital emprunté :
+
+Coût total d'acquisition - apport initial.
+
+Calculer la mensualité du crédit selon le taux nominal et la durée d'emprunt, avec une formule d'amortissement classique à mensualités constantes.
+
+Calculer séparément l'assurance emprunteur selon le taux d'assurance renseigné.
+
+Afficher :
+- Capital emprunté.
+- Mensualité hors assurance.
+- Mensualité d'assurance.
+- Mensualité totale crédit + assurance.
+
+Préciser les hypothèses de calcul et les conventions retenues pour le taux d'assurance.
+
+Si le capital emprunté est nul ou négatif, afficher un résultat adapté plutôt qu'une mensualité incohérente.
+
+## 4.8 Onglet 2 : Synthèse financière
+
+Créer une présentation synthétique et agréable des principales caractéristiques du bien.
+
+Afficher notamment :
+
+**Acquisition**
+- Prix de vente.
+- Frais d'acquisition estimés.
+- Coût total d'acquisition.
+- Apport.
+- Capital emprunté.
+
+**Financement**
+- Durée.
+- Taux d'emprunt.
+- Taux d'assurance.
+- Mensualité du crédit.
+- Mensualité d'assurance.
+- Mensualité totale.
+
+**Budget mensuel**
+- Dépenses fixes détaillées.
+- Total des dépenses fixes.
+- Mensualité totale du crédit.
+- Budget total mensuel.
+
+**Comparaison avec la situation actuelle**
+- Écart entre les dépenses fixes du bien et les dépenses fixes actuelles.
+- Écart entre le crédit et le loyer actuel.
+- Écart entre le budget mensuel total du bien et le budget mensuel actuel.
+
+Utiliser une présentation visuelle claire pour distinguer les économies des surcoûts.
+
+---
+
+# 5. COMMENTAIRES ASSOCIÉS À CHAQUE ANNONCE
+
+Chaque fiche doit disposer d'un espace de commentaires permettant de suivre l'évolution de la recherche.
+
+Fonctionnalités :
+- Ajouter un commentaire.
+- Modifier un commentaire.
+- Supprimer un commentaire.
+- Conserver automatiquement la date et l'heure de création.
+- Afficher les commentaires du plus récent au plus ancien.
+
+Exemples d'utilisation :
+- Premier contact avec l'agence.
+- Visite programmée.
+- Informations complémentaires reçues.
+- Points positifs et négatifs.
+- Travaux éventuels.
+- Négociation.
+- Décision finale.
+
+Dans la liste principale, afficher uniquement une icône et le nombre de commentaires.
+
+Les commentaires complets ne doivent être visibles que dans la fiche du logement.
+
+---
+
+# 6. PAGE COMPARATEUR
+
+Créer une page dédiée à la comparaison des annonces sous forme de tableau.
+
+## 6.1 Fonctionnement initial
+
+Par défaut, aucun logement ne doit être affiché.
+
+L'utilisateur doit sélectionner explicitement les types de logements à afficher dans le filtre.
+
+Prévoir une sélection multiple.
+
+## 6.2 Filtres
+
+Filtre par type de logement :
+- Appartement.
+- Maison.
+- Autres valeurs éventuellement ajoutées dans les paramètres.
+
+Filtre par classe énergétique :
+- Sélection multiple des classes A à G.
+- Si une classe est sélectionnée, afficher également toutes les classes énergétiques meilleures.
+
+Exemple :
+Si je sélectionne B, afficher les biens classés A et B.
+
+Si je sélectionne C et E, afficher les biens classés A, B, C et E.
+
+Permettre de réinitialiser les filtres.
+
+## 6.3 Organisation du tableau
+
+Regrouper les annonces par localisation.
+
+La localisation apparaît uniquement dans l'en-tête du groupe, pas dans chaque ligne.
+
+Ordre des colonnes :
+
+1. Type de logement.
+2. Surface.
+3. Prix de vente.
+4. Prix au m².
+5. Classe énergétique.
+6. Coût total d'acquisition.
+7. Budget total mensuel.
+
+Le budget total mensuel doit être la dernière colonne.
+
+Chaque ligne doit permettre d'ouvrir directement la fiche du logement.
+
+## 6.4 Ergonomie
+
+- Réduire les marges horizontales à environ un tiers de celles de la V1.0.
+- Optimiser l'espace disponible sur smartphone.
+- Permettre le défilement horizontal du tableau si nécessaire.
+- Conserver une bonne lisibilité.
+- Afficher les montants avec un format français.
+- Afficher les étiquettes DPE avec les couleurs standard.
+
+---
+
+# 7. PAGE CARTE
+
+Créer une carte interactive affichant toutes les annonces géolocalisées.
+
+Chaque annonce doit être représentée par un marqueur.
+
+IMPORTANT : plusieurs annonces peuvent se trouver dans une même commune ou exactement aux mêmes coordonnées.
+
+Il faut impérativement pouvoir consulter toutes les annonces, même lorsqu'elles sont géographiquement proches ou superposées.
+
+Prévoir une solution adaptée :
+- Regroupement intelligent des marqueurs lorsque la carte est dézoomée.
+- Dégroupement au zoom.
+- Décalage visuel ou liste des annonces lorsque plusieurs biens ont les mêmes coordonnées.
+- Possibilité de consulter individuellement chaque annonce.
+
+Chaque marqueur ou élément de regroupement doit permettre d'identifier le bien et d'accéder à sa fiche.
+
+Les annonces sans coordonnées doivent rester consultables dans la liste principale.
+
+---
+
+# 8. PAGE NOTES
+
+Créer une page dédiée à la prise de notes générales.
+
+Fonctionnalités :
+- Zone de texte libre.
+- Enregistrement automatique ou bouton de sauvegarde.
+- Conservation des notes après fermeture de l'application.
+- Possibilité de modifier et supprimer le contenu.
+
+Cette page est indépendante des commentaires associés aux annonces.
+
+---
+
+# 9. PARAMÈTRES GÉNÉRAUX
+
+Créer une page de paramètres organisée en plusieurs catégories.
+
+## 9.1 Listes déroulantes personnalisables
+
+Permettre de modifier le contenu des listes :
+- Types de logement.
+- Types de bien.
+- Taux d'entretien annuel.
+
+Les valeurs doivent être affichées une par ligne dans l'interface d'administration.
+
+Permettre d'ajouter, modifier et supprimer des valeurs.
+
+Attention à ne pas afficher les caractères littéraux « \n » dans les champs de paramétrage.
+
+## 9.2 Frais d'acquisition
+
+- Taux ancien.
+- Taux neuf.
+
+Valeurs initiales : 8 % et 2,5 %.
+
+## 9.3 Hypothèses de financement par défaut
+
+- Apport initial.
+- Durée d'emprunt.
+- Taux d'emprunt.
+- Taux d'assurance emprunteur.
+
+Ces valeurs sont utilisées par défaut dans les nouvelles fiches, mais peuvent être remplacées individuellement pour chaque bien.
+
+## 9.4 Situation financière actuelle
+
+Permettre de renseigner :
+
+- Loyer mensuel actuel.
+- Dépenses fixes mensuelles actuelles.
+
+Les dépenses fixes actuelles doivent pouvoir être détaillées, par exemple :
+- Eau.
+- Électricité.
+- Gaz.
+- Internet.
+- Assurance habitation.
+- Autres dépenses fixes.
+
+Calculer automatiquement le total des dépenses fixes actuelles.
+
+Calculer également le budget mensuel actuel :
+
+Loyer actuel + dépenses fixes actuelles.
+
+Ces données servent de référence pour comparer chaque annonce.
+
+Si une donnée de référence n'est pas renseignée, ne pas afficher une comparaison trompeuse.
+
+## 9.5 Gestion des données
+
+Prévoir :
+- Export complet de la base au format JSON.
+- Import d'une sauvegarde JSON.
+- Confirmation avant remplacement des données.
+- Possibilité de réinitialiser complètement la base.
+- Affichage de la version de l'application.
+- Affichage de la date de dernière sauvegarde si disponible.
+
+---
+
+# 10. RÈGLES DE CALCUL ET COHÉRENCE FINANCIÈRE
+
+Tous les calculs doivent être centralisés et réutilisés dans les différentes pages.
+
+Éviter de calculer différemment une même donnée dans la fiche, l'accueil et le comparateur.
+
+### Prix au m²
+
+Prix de vente / surface habitable.
+
+### Frais d'acquisition
+
+Prix de vente × taux applicable.
+
+### Coût total d'acquisition
+
+Prix de vente + frais d'acquisition.
+
+### Dépenses fixes mensuelles
+
+Somme des dépenses mensuelles + conversion des dépenses annuelles en mensualités + entretien mensuel.
+
+### Crédit mensuel
+
+Mensualité du capital emprunté calculée selon le taux nominal et la durée.
+
+Ajouter la mensualité d'assurance.
+
+### Budget mensuel du logement
+
+Mensualité totale du crédit + dépenses fixes mensuelles.
+
+### Comparaisons
+
+Écart dépenses fixes :
+
+Dépenses fixes du logement - dépenses fixes actuelles.
+
+Écart crédit :
+
+Mensualité du crédit - loyer actuel.
+
+Écart budget total :
+
+Budget mensuel du logement - (loyer actuel + dépenses fixes actuelles).
+
+Tous les montants sont exprimés en euros.
+
+Les calculs doivent se mettre à jour automatiquement dès qu'une donnée ayant une incidence financière est modifiée.
+
+---
+
+# 11. ERGONOMIE ET DESIGN
+
+L'application doit adopter un style :
+- Sobre.
+- Moderne.
+- Agréable.
+- Professionnel.
+- Peu chargé visuellement.
+
+Privilégier :
+- Une palette de couleurs harmonieuse.
+- Des titres et sous-titres bien hiérarchisés.
+- Des espaces suffisants entre les catégories.
+- Des champs de saisie compacts.
+- Des icônes compréhensibles.
+- Des boutons discrets.
+- Des indicateurs visuels pour les données importantes.
+
+La navigation doit être intuitive.
+
+Ne pas multiplier les fenêtres et les étapes inutiles.
+
+Éviter les éléments qui prennent trop de place sur smartphone.
+
+Les fenêtres de création et de modification doivent rester cohérentes avec les autres pages.
+
+---
+
+# 12. ARCHITECTURE TECHNIQUE ET PÉRENNITÉ
+
+L'application doit être conçue pour évoluer dans le temps.
+
+Exigences :
+
+1. Séparer clairement les données, les calculs et l'interface.
+2. Centraliser les formules financières.
+3. Prévoir un identifiant unique pour chaque annonce et chaque commentaire.
+4. Enregistrer les commentaires indépendamment des données descriptives.
+5. Prévoir un versionnement du modèle de données.
+6. Prévoir des migrations automatiques de données lors des futures mises à jour.
+7. Ne jamais écraser une base existante sans confirmation explicite.
+8. Conserver les données lors du remplacement des fichiers de l'application.
+9. Prévoir des sauvegardes et restaurations fiables.
+10. Documenter les principales fonctions pour faciliter la maintenance.
+
+Si le stockage local est conservé, utiliser un stockage persistant adapté aux données structurées (IndexedDB de préférence à un simple stockage de chaînes de caractères).
+
+Distinguer les fichiers de l'application des données de l'utilisateur.
+
+Une mise à jour du code ne doit jamais entraîner automatiquement la suppression de la base de données.
+
+Prévoir une possibilité d'évolution vers une synchronisation entre plusieurs appareils sans imposer cette fonctionnalité dès maintenant.
+
+---
+
+# 13. VALIDATION ET TESTS AVANT LIVRAISON
+
+Avant de considérer la V2.0 comme terminée, vérifier les points suivants :
+
+### Gestion des annonces
+- Ajouter une annonce.
+- Modifier une annonce existante.
+- Supprimer une annonce.
+- Vérifier les calculs automatiques.
+- Vérifier le classement chronologique.
+- Vérifier les filtres et tris.
+
+### Formulaire
+- Vérifier les deux onglets.
+- Vérifier le retour systématique en haut à l'ouverture d'une fiche.
+- Vérifier les espacements et la disposition des champs.
+- Vérifier les valeurs par défaut.
+- Vérifier les listes personnalisables.
+
+### Commentaires
+- Ajouter plusieurs commentaires.
+- Vérifier les dates et heures.
+- Modifier et supprimer un commentaire.
+- Vérifier l'actualisation immédiate du compteur sur la page principale.
+
+### Financement
+- Vérifier les mensualités avec différents taux et durées.
+- Vérifier l'incidence de l'apport.
+- Vérifier les modes de saisie personnalisés et les valeurs des paramètres.
+- Vérifier les comparaisons avec la situation actuelle.
+
+### Carte
+- Ajouter plusieurs annonces dans une même commune.
+- Vérifier qu'aucune annonce n'est masquée.
+- Vérifier l'accès individuel à chaque fiche.
+
+### Comparateur
+- Vérifier qu'aucun bien n'est affiché par défaut.
+- Vérifier les filtres multiples.
+- Vérifier la logique des classes énergétiques.
+- Vérifier l'ordre des colonnes.
+- Vérifier l'affichage du budget mensuel.
+
+### Sauvegarde
+- Exporter les données.
+- Supprimer les données de test.
+- Restaurer la sauvegarde.
+- Vérifier la récupération de toutes les annonces, notes et commentaires.
+
+### Livraison
+Fournir :
+- L'ensemble des fichiers de l'application.
+- Une archive ZIP prête à publier.
+- Les instructions d'installation sur Android.
+- Les instructions pour mettre à jour l'application.
+- Les instructions pour sauvegarder et restaurer les données.
+- Une documentation technique concise.
+
+Ne pas déclarer une fonctionnalité comme opérationnelle si elle n'a pas été testée.
+
+---
+
+## 14. PRINCIPES POUR LES FUTURES VERSIONS
+
+Ce cahier des charges constitue la référence permanente du projet.
+
+Lors de chaque évolution :
+
+- Conserver toutes les fonctionnalités précédemment validées.
+- Ne pas supprimer une fonctionnalité sans demande explicite.
+- Ne pas modifier les règles de calcul sans le signaler.
+- Conserver la structure de la base de données.
+- Prévoir les migrations nécessaires.
+- Ajouter les nouvelles exigences sans dégrader les fonctionnalités existantes.
+- Mettre à jour le présent cahier des charges avec les nouvelles demandes.
+- Incrémenter le numéro de version de manière cohérente.
+
+La priorité est de construire une application fiable, évolutive et durable, qui puisse accompagner l'ensemble de mon projet de recherche et d'acquisition immobilière.
