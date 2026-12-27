@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const M=require('../model.js');
+let s=M.base().settings,x=M.newListing();
+Object.assign(x,{price:200000,area:80,maintenance:1,kind:'Ancien',fixed:{water:20,electricity:40,gas:35,internet:25,insurance:15,tax:1200,condo:600,pno:0,other:0}});
+s.finance={down:50000,years:25,rate:3.9,insurance:.3};s.current={rent:650,mode:'total',total:135,details:{}};
+let c=M.calculate(x,s);let close=(a,b)=>assert.ok(Math.abs(a-b)<.00001,`${a} != ${b}`);
+assert.equal(c.fees,16000);assert.equal(c.acquisition,216000);assert.equal(c.sqm,2500);assert.equal(c.principal,166000);close(c.fixed,451.6666666666667);close(c.payment,166000*(.039/12)/(1-Math.pow(1+.039/12,-300)));close(c.insurance,41.5);close(c.credit,c.payment+41.5);close(c.total,c.fixed+c.credit);close(c.deltaTotal,c.total-785);assert.equal(c.fixedIncomplete,false);
+x.tax=100000;x.charges=100000;x.electricity=100000;close(M.calculate(x,s).fixed,c.fixed);
+x.finance.rate={useDefault:false,value:0};close(M.calculate(x,s).payment,166000/300);
+x.finance.down={useDefault:false,value:300000};assert.equal(M.calculate(x,s).credit,0);
+x.kind='Neuf';assert.equal(M.calculate(x,s).fees,5000);
+x.finance.down={useDefault:true,value:null};s.finance.insurance=null;assert.equal(M.calculate(x,s).credit,null);
+s.current={rent:null,mode:'details',total:900,details:{water:10,internet:30}};assert.equal(M.current(s).fixed,40);assert.equal(M.current(s).total,null);
+let legacy=M.normalize({typesLogement:['Appartement\\nMaison'],typesBien:['Ancien','Neuf'],rates:{Ancien:8,Neuf:2.5},notes:'test',listings:[{id:'one',location:'Kervignac',date:'2026-12-20',price:'210000',area:'85',comments:[{id:'c',at:'2026-12-21T12:00:00Z',text:'bonjour'}]}]});
+assert.deepEqual(legacy.settings.homeTypes,['Appartement','Maison']);assert.equal(legacy.listings[0].price,210000);assert.equal(legacy.comments[0].listingId,'one');assert.equal(legacy.notes,'test');assert.equal(M.normalize(legacy).comments.length,1);assert.throws(()=>M.normalize({schemaVersion:999,listings:[]}));
+console.log('Calculs, valeurs manquantes, migration et validation : OK');
